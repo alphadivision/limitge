@@ -1,0 +1,23 @@
+/* Admin input shared styles — injected via global CSS */
+.admin-input {
+  width: 100%;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: var(--font-sans);
+}
+
+.admin-input:focus {
+  border-color: rgba(200, 169, 110, 0.6);
+  box-shadow: 0 0 0 2px rgba(200, 169, 110, 0.1);
+}
+
+.admin-input option {
+  background: var(--card);
+  color: var(--foreground);
+}
