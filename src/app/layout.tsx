@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import { DM_Sans, Fraunces } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import '../styles/tailwind.css';
 
 const dmSans = DM_Sans({
@@ -25,20 +26,20 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: 'Limit.Ge — Exclusive Limited Drops',
-  description: 'Shop exclusive limited-edition products on Limit.Ge. Premium drops with real-time countdown, scarcity alerts, and instant ordering.',
+  description:
+    'Shop exclusive limited-edition products on Limit.Ge. Premium drops with real-time countdown, scarcity alerts, and instant ordering.',
   icons: {
     icon: [{ url: '/favicon.ico', type: 'image/x-icon' }],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ka" className={`${dmSans.variable} ${fraunces.variable}`}>
       <body className={dmSans.className}>
         {children}
-</body>
+        <Analytics />
+      </body>
     </html>
   );
 }

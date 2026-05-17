@@ -5,7 +5,12 @@ import AppLogo from '@/components/ui/AppLogo';
 import ProductCarousel from './ProductCarousel';
 import AdminPanel from './AdminPanel';
 import { defaultProducts, defaultSettings, SiteSettings, Product } from './adminData';
-import { fetchProducts, fetchSettings, saveProducts, saveSettings } from '@/lib/services/limitgeService';
+import {
+  fetchProducts,
+  fetchSettings,
+  saveProducts,
+  saveSettings,
+} from '@/lib/services/limitgeService';
 
 const ADMIN_SESSION_KEY = 'limitge_admin_session';
 
@@ -58,7 +63,9 @@ export default function LimitGeLanding() {
     } catch {}
 
     loadData();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Real-time subscription for live updates
@@ -74,13 +81,19 @@ export default function LimitGeLanding() {
           const updated = await fetchProducts();
           if (updated && updated.length > 0) setProducts(updated);
         })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, async () => {
-          const updated = await fetchSettings();
-          if (updated) setSettings(updated);
-        })
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'site_settings' },
+          async () => {
+            const updated = await fetchSettings();
+            if (updated) setSettings(updated);
+          }
+        )
         .subscribe();
 
-      return () => { supabase.removeChannel(channel); };
+      return () => {
+        supabase.removeChannel(channel);
+      };
     });
   }, [mounted]);
 
@@ -101,21 +114,28 @@ export default function LimitGeLanding() {
     }
   }, [isLoggedIn]);
 
-  const handleLogin = useCallback((password: string) => {
-    const adminPass = settings.adminPassword || 'admin123';
-    if (password === adminPass) {
-      setIsLoggedIn(true);
-      try { localStorage.setItem(ADMIN_SESSION_KEY, 'true'); } catch {}
-      setShowLoginModal(false);
-      setIsAdminOpen(true);
-      return true;
-    }
-    return false;
-  }, [settings.adminPassword]);
+  const handleLogin = useCallback(
+    (password: string) => {
+      const adminPass = settings.adminPassword || 'admin123';
+      if (password === adminPass) {
+        setIsLoggedIn(true);
+        try {
+          localStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        } catch {}
+        setShowLoginModal(false);
+        setIsAdminOpen(true);
+        return true;
+      }
+      return false;
+    },
+    [settings.adminPassword]
+  );
 
   const handleLogout = useCallback(() => {
     setIsLoggedIn(false);
-    try { localStorage.removeItem(ADMIN_SESSION_KEY); } catch {}
+    try {
+      localStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch {}
     setIsAdminOpen(false);
   }, []);
 
@@ -174,14 +194,28 @@ export default function LimitGeLanding() {
         />
         <div
           className="absolute blob-warm animate-glow-pulse"
-          style={{ width: '40vw', height: '40vh', bottom: '-5vh', right: '-5vw', animationDelay: '2s' }}
+          style={{
+            width: '40vw',
+            height: '40vh',
+            bottom: '-5vh',
+            right: '-5vw',
+            animationDelay: '2s',
+          }}
         />
         <div className="absolute inset-0 noise-overlay opacity-40" />
         {/* Subtle grid */}
-        <svg className="absolute inset-0 w-full h-full opacity-5" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          className="absolute inset-0 w-full h-full opacity-5"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <defs>
             <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-              <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(200,169,110,0.4)" strokeWidth="0.5" />
+              <path
+                d="M 60 0 L 0 0 0 60"
+                fill="none"
+                stroke="rgba(200,169,110,0.4)"
+                strokeWidth="0.5"
+              />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#grid)" />
@@ -191,13 +225,15 @@ export default function LimitGeLanding() {
           <div
             key={i}
             className="particle"
-            style={{
-              left: `${10 + i * 11}%`,
-              bottom: `${5 + (i % 3) * 8}%`,
-              '--duration': `${3 + i * 0.7}s`,
-              '--delay': `${i * 0.4}s`,
-              opacity: 0.3 + (i % 3) * 0.15,
-            } as React.CSSProperties}
+            style={
+              {
+                left: `${10 + i * 11}%`,
+                bottom: `${5 + (i % 3) * 8}%`,
+                '--duration': `${3 + i * 0.7}s`,
+                '--delay': `${i * 0.4}s`,
+                opacity: 0.3 + (i % 3) * 0.15,
+              } as React.CSSProperties
+            }
           />
         ))}
       </div>
@@ -220,7 +256,8 @@ export default function LimitGeLanding() {
             <span
               className="font-display font-semibold text-lg tracking-tight text-gold-gradient"
               style={{
-                backgroundImage: 'linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, #fff8e8 70%, var(--primary) 100%)',
+                backgroundImage:
+                  'linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, #fff8e8 70%, var(--primary) 100%)',
                 backgroundSize: '200% auto',
                 WebkitBackgroundClip: 'text',
                 backgroundClip: 'text',
@@ -242,7 +279,15 @@ export default function LimitGeLanding() {
             className="md:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/60 bg-primary/10 text-primary text-xs font-semibold tracking-wide hover:bg-primary/20 active:scale-95 transition-all duration-200"
             aria-label="Download App"
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="flex-shrink-0">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              className="flex-shrink-0"
+            >
               <path d="M12 2v13m0 0l-4-4m4 4l4-4" />
               <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
             </svg>
@@ -284,10 +329,7 @@ export default function LimitGeLanding() {
 
       {/* Login Modal */}
       {showLoginModal && (
-        <LoginModal
-          onLogin={handleLogin}
-          onClose={() => setShowLoginModal(false)}
-        />
+        <LoginModal onLogin={handleLogin} onClose={() => setShowLoginModal(false)} />
       )}
 
       {/* Admin Panel */}
@@ -303,9 +345,7 @@ export default function LimitGeLanding() {
       )}
 
       {/* PWA Install Instructions Modal */}
-      {showPwaModal && (
-        <PwaModal onClose={() => setShowPwaModal(false)} />
-      )}
+      {showPwaModal && <PwaModal onClose={() => setShowPwaModal(false)} />}
     </div>
   );
 }
@@ -318,7 +358,15 @@ function PwaModal({ onClose }: { onClose: () => void }) {
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="text-primary"
+              >
                 <path d="M12 2v13m0 0l-4-4m4 4l4-4" />
                 <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
               </svg>
@@ -330,7 +378,14 @@ function PwaModal({ onClose }: { onClose: () => void }) {
             className="w-7 h-7 rounded-full glass-card-light flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
             aria-label="Close"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
               <path d="M18 6L6 18M6 6l12 12" />
             </svg>
           </button>
@@ -339,11 +394,21 @@ function PwaModal({ onClose }: { onClose: () => void }) {
         {/* iPhone Safari */}
         <div className="mb-4">
           <div className="flex items-center gap-2 mb-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary flex-shrink-0">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              className="text-primary flex-shrink-0"
+            >
               <rect x="5" y="2" width="14" height="20" rx="2" />
               <circle cx="12" cy="18" r="1" />
             </svg>
-            <span className="text-xs font-semibold text-primary uppercase tracking-wider">iPhone · Safari</span>
+            <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+              iPhone · Safari
+            </span>
           </div>
           <ol className="space-y-1.5 pl-1">
             {[
@@ -353,7 +418,9 @@ function PwaModal({ onClose }: { onClose: () => void }) {
               'Tap "Add" to confirm',
             ].map((step, i) => (
               <li key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
-                <span className="flex-shrink-0 w-4 h-4 rounded-full bg-primary/20 text-primary text-[10px] font-bold flex items-center justify-center mt-0.5">{i + 1}</span>
+                <span className="flex-shrink-0 w-4 h-4 rounded-full bg-primary/20 text-primary text-[10px] font-bold flex items-center justify-center mt-0.5">
+                  {i + 1}
+                </span>
                 {step}
               </li>
             ))}
@@ -365,7 +432,15 @@ function PwaModal({ onClose }: { onClose: () => void }) {
         {/* Android Chrome */}
         <div className="mb-5">
           <div className="flex items-center gap-2 mb-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary flex-shrink-0">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              className="text-primary flex-shrink-0"
+            >
               <circle cx="12" cy="12" r="10" />
               <circle cx="12" cy="12" r="4" />
               <line x1="12" y1="2" x2="12" y2="8" />
@@ -373,7 +448,9 @@ function PwaModal({ onClose }: { onClose: () => void }) {
               <line x1="2" y1="12" x2="8" y2="12" />
               <line x1="16" y1="12" x2="22" y2="12" />
             </svg>
-            <span className="text-xs font-semibold text-primary uppercase tracking-wider">Android · Chrome</span>
+            <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+              Android · Chrome
+            </span>
           </div>
           <ol className="space-y-1.5 pl-1">
             {[
@@ -383,7 +460,9 @@ function PwaModal({ onClose }: { onClose: () => void }) {
               'Tap "Add" to confirm',
             ].map((step, i) => (
               <li key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
-                <span className="flex-shrink-0 w-4 h-4 rounded-full bg-primary/20 text-primary text-[10px] font-bold flex items-center justify-center mt-0.5">{i + 1}</span>
+                <span className="flex-shrink-0 w-4 h-4 rounded-full bg-primary/20 text-primary text-[10px] font-bold flex items-center justify-center mt-0.5">
+                  {i + 1}
+                </span>
                 {step}
               </li>
             ))}
@@ -430,7 +509,15 @@ function LoginModal({
       >
         <div className="text-center mb-6">
           <div className="w-12 h-12 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center mx-auto mb-4">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="text-primary"
+            >
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
@@ -442,11 +529,16 @@ function LoginModal({
           <input
             type="password"
             value={password}
-            onChange={(e) => { setPassword(e.target.value); setError(false); }}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setError(false);
+            }}
             placeholder="Password"
             autoFocus
             className={`w-full bg-input border rounded-xl px-4 py-3 text-foreground placeholder-muted-foreground outline-none transition-colors ${
-              error ? 'border-red-500/60 focus:border-red-500' : 'border-border focus:border-primary/60'
+              error
+                ? 'border-red-500/60 focus:border-red-500'
+                : 'border-border focus:border-primary/60'
             }`}
           />
           {error && (
