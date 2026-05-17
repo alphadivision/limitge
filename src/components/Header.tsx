@@ -1,2 +1,4 @@
 // Header is embedded directly in LimitGeLanding for single-viewport layout
-export default function Header() { return null; }
+export default function Header() {
+  return null;
+}

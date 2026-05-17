@@ -31,14 +31,11 @@ function pad(n: number) {
 }
 
 // ─── Image Modal ─────────────────────────────────────────────────────────────
-function ImageModal({
-  product,
-  onClose,
-}: {
-  product: Product;
-  onClose: () => void;
-}) {
-  const sizes = (product.sizes ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+function ImageModal({ product, onClose }: { product: Product; onClose: () => void }) {
+  const sizes = (product.sizes ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   // touch tracking for swipe dismiss
   const touchStartX = useRef<number | null>(null);
@@ -48,7 +45,9 @@ function ImageModal({
   const lastTapRef = useRef<number>(0);
 
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
     document.addEventListener('keydown', handler);
     return () => document.removeEventListener('keydown', handler);
   }, [onClose]);
@@ -93,7 +92,14 @@ function ImageModal({
           className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-black/80 transition-colors"
           aria-label="Close image"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          >
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
@@ -133,7 +139,9 @@ function ImageModal({
 
             {sizes.length > 0 && (
               <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2 font-medium">Available Sizes</p>
+                <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2 font-medium">
+                  Available Sizes
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {sizes.map((s) => (
                     <span
@@ -150,7 +158,8 @@ function ImageModal({
             <div className="flex items-center justify-between pt-1">
               <div>
                 <div className="text-primary font-display text-2xl font-bold">
-                  {product.currency}{product.price}
+                  {product.currency}
+                  {product.price}
                 </div>
               </div>
               <a
@@ -160,7 +169,14 @@ function ImageModal({
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-accent transition-colors"
               >
                 Order Now
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
                   <path d="M5 12h14m-7-7l7 7-7 7" />
                 </svg>
               </a>
@@ -223,7 +239,9 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
   useEffect(() => {
     if (total <= 1) return;
     autoplayRef.current = setInterval(next, intervalMs);
-    return () => { if (autoplayRef.current) clearInterval(autoplayRef.current); };
+    return () => {
+      if (autoplayRef.current) clearInterval(autoplayRef.current);
+    };
   }, [next, total, intervalMs]);
 
   const resetAutoplay = useCallback(() => {
@@ -232,8 +250,14 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
     setProgressKey((k) => k + 1);
   }, [next, total, intervalMs]);
 
-  const handlePrev = () => { prev(); resetAutoplay(); };
-  const handleNext = () => { next(); resetAutoplay(); };
+  const handlePrev = () => {
+    prev();
+    resetAutoplay();
+  };
+  const handleNext = () => {
+    next();
+    resetAutoplay();
+  };
   const handleDot = (i: number) => {
     if (i === current) return;
     goTo(i);
@@ -258,13 +282,23 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
     return (
       <div className="flex flex-col items-center justify-center gap-4 text-center py-16">
         <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-muted-foreground">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="text-muted-foreground"
+          >
             <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
             <line x1="8" y1="21" x2="16" y2="21" />
             <line x1="12" y1="17" x2="12" y2="21" />
           </svg>
         </div>
-        <p className="text-muted-foreground text-sm">No active products. Open admin panel to add products.</p>
+        <p className="text-muted-foreground text-sm">
+          No active products. Open admin panel to add products.
+        </p>
       </div>
     );
   }
@@ -299,10 +333,16 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
             }}
           >
             {activeProducts.map((product, idx) => {
-              const originalPrice = product.discountPercent > 0
-                ? Math.round(product.price / (1 - product.discountPercent / 100))
-                : null;
-              const stockUrgency = product.stockCount <= 3 ? 'text-red-400' : product.stockCount <= 8 ? 'text-amber-400' : 'text-green-400';
+              const originalPrice =
+                product.discountPercent > 0
+                  ? Math.round(product.price / (1 - product.discountPercent / 100))
+                  : null;
+              const stockUrgency =
+                product.stockCount <= 3
+                  ? 'text-red-400'
+                  : product.stockCount <= 8
+                    ? 'text-amber-400'
+                    : 'text-green-400';
               const isActive = idx === current;
 
               return (
@@ -335,7 +375,14 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
                         {/* Zoom hint overlay */}
                         <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                           <div className="w-10 h-10 rounded-full bg-black/60 flex items-center justify-center">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+                            <svg
+                              width="18"
+                              height="18"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="white"
+                              strokeWidth="2"
+                            >
                               <circle cx="11" cy="11" r="8" />
                               <path d="m21 21-4.35-4.35" />
                               <path d="M11 8v6M8 11h6" />
@@ -369,12 +416,22 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
                         {isActive && (
                           <div className="glass-card-light rounded-xl p-3 sm:p-3 md:p-4">
                             <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary flex-shrink-0">
+                              <svg
+                                width="13"
+                                height="13"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                className="text-primary flex-shrink-0"
+                              >
                                 <circle cx="12" cy="12" r="10" />
                                 <polyline points="12 6 12 12 16 14" />
                               </svg>
                               <span className="text-xs text-primary font-semibold uppercase tracking-wider">
-                                {product.discountPercent > 0 ? `${product.discountPercent}% OFF — Sale Ends In` : 'Offer Ends In'}
+                                {product.discountPercent > 0
+                                  ? `${product.discountPercent}% OFF — Sale Ends In`
+                                  : 'Offer Ends In'}
                               </span>
                             </div>
                             <div className="grid grid-cols-4 gap-1 sm:gap-2">
@@ -390,7 +447,9 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
                                   >
                                     {pad(value)}
                                   </div>
-                                  <div className="text-muted-foreground text-xs mt-0.5">{label}</div>
+                                  <div className="text-muted-foreground text-xs mt-0.5">
+                                    {label}
+                                  </div>
                                 </div>
                               ))}
                             </div>
@@ -399,7 +458,10 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
 
                         {/* Countdown placeholder for non-active slides */}
                         {!isActive && (
-                          <div className="glass-card-light rounded-xl p-3 sm:p-3 md:p-4 opacity-0 pointer-events-none" aria-hidden>
+                          <div
+                            className="glass-card-light rounded-xl p-3 sm:p-3 md:p-4 opacity-0 pointer-events-none"
+                            aria-hidden
+                          >
                             <div className="flex items-center gap-2 mb-2 sm:mb-3">
                               <div className="w-3.5 h-3.5" />
                               <span className="text-xs">&nbsp;</span>
@@ -407,7 +469,9 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
                             <div className="grid grid-cols-4 gap-1 sm:gap-2">
                               {['Days', 'Hrs', 'Min', 'Sec'].map((label) => (
                                 <div key={label} className="text-center">
-                                  <div className="bg-muted rounded-lg py-1.5 sm:py-2 px-1 font-display text-base sm:text-lg md:text-xl font-semibold">00</div>
+                                  <div className="bg-muted rounded-lg py-1.5 sm:py-2 px-1 font-display text-base sm:text-lg md:text-xl font-semibold">
+                                    00
+                                  </div>
                                   <div className="text-xs mt-0.5">{label}</div>
                                 </div>
                               ))}
@@ -418,7 +482,9 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
                         {/* Stock + Price */}
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <div className={`w-2 h-2 rounded-full ${product.stockCount <= 3 ? 'bg-red-400' : product.stockCount <= 8 ? 'bg-amber-400' : 'bg-green-400'} animate-pulse`} />
+                            <div
+                              className={`w-2 h-2 rounded-full ${product.stockCount <= 3 ? 'bg-red-400' : product.stockCount <= 8 ? 'bg-amber-400' : 'bg-green-400'} animate-pulse`}
+                            />
                             <span className={`text-xs sm:text-sm font-semibold ${stockUrgency}`}>
                               Only {product.stockCount} left
                             </span>
@@ -426,11 +492,13 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
                           <div className="text-right">
                             {originalPrice && (
                               <div className="text-muted-foreground text-xs sm:text-sm line-through">
-                                {product.currency}{originalPrice}
+                                {product.currency}
+                                {originalPrice}
                               </div>
                             )}
                             <div className="text-primary font-display text-xl sm:text-2xl md:text-3xl font-bold">
-                              {product.currency}{product.price}
+                              {product.currency}
+                              {product.price}
                             </div>
                           </div>
                         </div>
@@ -442,11 +510,27 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
                           rel="noopener noreferrer"
                           className="group relative overflow-hidden w-full flex items-center justify-center gap-2 sm:gap-3 py-3.5 sm:py-4 md:py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-sm md:text-base tracking-wide transition-all duration-300 hover:bg-accent hover:shadow-[0_0_30px_rgba(200,169,110,0.4)] active:scale-[0.98]"
                         >
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            className="flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
+                          >
                             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                           </svg>
                           Order Now
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform duration-300 group-hover:translate-x-1">
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            className="transition-transform duration-300 group-hover:translate-x-1"
+                          >
                             <path d="M5 12h14m-7-7l7 7-7 7" />
                           </svg>
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
@@ -468,7 +552,14 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
               className="w-10 h-10 rounded-full glass-card-light flex items-center justify-center text-muted-foreground hover:text-primary hover:glow-border-active transition-all duration-300 active:scale-90"
               aria-label="Previous product"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M15 18l-6-6 6-6" />
               </svg>
             </button>
@@ -496,7 +587,14 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
               className="w-10 h-10 rounded-full glass-card-light flex items-center justify-center text-muted-foreground hover:text-primary transition-all duration-300 active:scale-90"
               aria-label="Next product"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M9 18l6-6-6-6" />
               </svg>
             </button>
@@ -512,9 +610,7 @@ export default function ProductCarousel({ products, sliderInterval = 5 }: Props)
       </div>
 
       {/* Image modal */}
-      {modalProduct && (
-        <ImageModal product={modalProduct} onClose={() => setModalProduct(null)} />
-      )}
+      {modalProduct && <ImageModal product={modalProduct} onClose={() => setModalProduct(null)} />}
     </>
   );
 }

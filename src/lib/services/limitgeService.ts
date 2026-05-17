@@ -48,7 +48,10 @@ function dbToProduct(row: DbProduct): Product {
   };
 }
 
-function productToDb(p: Product, sortOrder: number): Omit<DbProduct, 'sort_order'> & { sort_order: number } {
+function productToDb(
+  p: Product,
+  sortOrder: number
+): Omit<DbProduct, 'sort_order'> & { sort_order: number } {
   return {
     id: p.id,
     title: p.title,
@@ -69,7 +72,9 @@ function productToDb(p: Product, sortOrder: number): Omit<DbProduct, 'sort_order
 function dbToSettings(row: DbSettings): SiteSettings {
   let newsItems: NewsItem[] = [];
   if (row.news_items) {
-    try { newsItems = JSON.parse(row.news_items); } catch {}
+    try {
+      newsItems = JSON.parse(row.news_items);
+    } catch {}
   }
   return {
     brandName: row.brand_name,
@@ -111,9 +116,7 @@ export async function saveProducts(products: Product[]): Promise<void> {
   const supabase = createClient();
 
   const rows = products.map((p, i) => productToDb(p, i + 1));
-  const { error: upsertError } = await supabase
-    .from('products')
-    .upsert(rows, { onConflict: 'id' });
+  const { error: upsertError } = await supabase.from('products').upsert(rows, { onConflict: 'id' });
 
   if (upsertError) {
     console.error('saveProducts upsert error:', upsertError.message);
@@ -165,21 +168,19 @@ export async function fetchSettings(): Promise<SiteSettings | null> {
 
 export async function saveSettings(settings: SiteSettings): Promise<void> {
   const supabase = createClient();
-  const { error } = await supabase
-    .from('site_settings')
-    .upsert(
-      {
-        id: 1,
-        brand_name: settings.brandName,
-        tagline: settings.tagline,
-        admin_password: settings.adminPassword,
-        accent_color: settings.accentColor,
-        slider_interval: settings.sliderInterval ?? 5,
-        news_items: JSON.stringify(settings.newsItems ?? []),
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'id' }
-    );
+  const { error } = await supabase.from('site_settings').upsert(
+    {
+      id: 1,
+      brand_name: settings.brandName,
+      tagline: settings.tagline,
+      admin_password: settings.adminPassword,
+      accent_color: settings.accentColor,
+      slider_interval: settings.sliderInterval ?? 5,
+      news_items: JSON.stringify(settings.newsItems ?? []),
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'id' }
+  );
 
   if (error) {
     console.error('saveSettings error:', error.message);
@@ -189,11 +190,79 @@ export async function saveSettings(settings: SiteSettings): Promise<void> {
 
 function getDefaultProducts(): Product[] {
   return [
-    { id: '1', title: 'Phantom Sneaker — Black Edition', imageUrl: 'https://img.rocket.new/generatedImages/rocket_gen_img_174d415e0-1772409188908.png', price: 189, currency: '₾', discountPercent: 20, saleEndsAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), stockCount: 4, orderLink: 'https://t.me/limitge', isActive: true, description: '', sizes: '' },
-    { id: '2', title: 'Obsidian Chronograph Watch', imageUrl: 'https://images.unsplash.com/photo-1716835797425-89c502f20931', price: 340, currency: '₾', discountPercent: 15, saleEndsAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(), stockCount: 2, orderLink: 'https://t.me/limitge', isActive: true, description: '', sizes: '' },
-    { id: '3', title: 'Midnight Leather Jacket', imageUrl: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&auto=format&fit=crop', price: 520, currency: '₾', discountPercent: 25, saleEndsAt: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(), stockCount: 6, orderLink: 'https://t.me/limitge', isActive: true, description: '', sizes: '' },
-    { id: '4', title: 'Aurora Silk Dress', imageUrl: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800&auto=format&fit=crop', price: 275, currency: '₾', discountPercent: 10, saleEndsAt: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(), stockCount: 8, orderLink: 'https://t.me/limitge', isActive: true, description: '', sizes: '' },
-    { id: '5', title: 'Titan Carbon Backpack', imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop', price: 210, currency: '₾', discountPercent: 18, saleEndsAt: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(), stockCount: 3, orderLink: 'https://t.me/limitge', isActive: true, description: '', sizes: '' },
+    {
+      id: '1',
+      title: 'Phantom Sneaker — Black Edition',
+      imageUrl: 'https://img.rocket.new/generatedImages/rocket_gen_img_174d415e0-1772409188908.png',
+      price: 189,
+      currency: '₾',
+      discountPercent: 20,
+      saleEndsAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      stockCount: 4,
+      orderLink: 'https://t.me/limitge',
+      isActive: true,
+      description: '',
+      sizes: '',
+    },
+    {
+      id: '2',
+      title: 'Obsidian Chronograph Watch',
+      imageUrl: 'https://images.unsplash.com/photo-1716835797425-89c502f20931',
+      price: 340,
+      currency: '₾',
+      discountPercent: 15,
+      saleEndsAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+      stockCount: 2,
+      orderLink: 'https://t.me/limitge',
+      isActive: true,
+      description: '',
+      sizes: '',
+    },
+    {
+      id: '3',
+      title: 'Midnight Leather Jacket',
+      imageUrl:
+        'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&auto=format&fit=crop',
+      price: 520,
+      currency: '₾',
+      discountPercent: 25,
+      saleEndsAt: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+      stockCount: 6,
+      orderLink: 'https://t.me/limitge',
+      isActive: true,
+      description: '',
+      sizes: '',
+    },
+    {
+      id: '4',
+      title: 'Aurora Silk Dress',
+      imageUrl:
+        'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800&auto=format&fit=crop',
+      price: 275,
+      currency: '₾',
+      discountPercent: 10,
+      saleEndsAt: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(),
+      stockCount: 8,
+      orderLink: 'https://t.me/limitge',
+      isActive: true,
+      description: '',
+      sizes: '',
+    },
+    {
+      id: '5',
+      title: 'Titan Carbon Backpack',
+      imageUrl:
+        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop',
+      price: 210,
+      currency: '₾',
+      discountPercent: 18,
+      saleEndsAt: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+      stockCount: 3,
+      orderLink: 'https://t.me/limitge',
+      isActive: true,
+      description: '',
+      sizes: '',
+    },
   ];
 }
 
